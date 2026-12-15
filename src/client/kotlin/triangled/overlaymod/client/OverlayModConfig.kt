@@ -1,19 +1,13 @@
 package triangled.overlaymod.client
 
-import com.mojang.blaze3d.platform.InputConstants
-import java.util.function.Consumer
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.annotations.Color
 import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown
-import org.polyfrost.oneconfig.api.config.v1.annotations.Keybind
 import org.polyfrost.oneconfig.api.config.v1.annotations.MasterToggle
 import org.polyfrost.oneconfig.api.config.v1.annotations.Number
 import org.polyfrost.oneconfig.api.config.v1.annotations.Slider
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
-import org.polyfrost.oneconfig.api.ui.v1.keybind.KeybindHelper
-import org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind
-import triangled.overlaymod.client.feature.ChatPeek
 import triangled.overlaymod.client.utils.TextAlignment
 
 // @JvmField keeps these as static fields: OneConfig reads them reflectively and the Java mixins
@@ -170,56 +164,4 @@ object OverlayModConfig :
     subcategory = "Position",
   )
   var durabilityExponentYOffset = 0f
-
-  @JvmField
-  @Switch(
-    title = "Chat Peek",
-    description = "Show chat without opening it",
-    category = "Chat Peek",
-    subcategory = "General",
-  )
-  var chatPeekEnabled = true
-
-  @JvmField
-  @Switch(
-    title = "Toggle Mode",
-    description = "Press the peek key to toggle peeking instead of holding it",
-    category = "Chat Peek",
-    subcategory = "General",
-  )
-  var chatPeekToggle = false
-
-  @JvmField
-  @Keybind(
-    title = "Peek Chat",
-    description = "Hold (or press, in toggle mode) to peek at chat",
-    category = "Chat Peek",
-    subcategory = "General",
-  )
-  var chatPeekKey: OneConfigKeybind =
-    KeybindHelper.builder()
-      .key(InputConstants.KEY_Z)
-      .action(Consumer(ChatPeek::setKeyHeld))
-      .register()
-
-  @JvmField
-  @Switch(
-    title = "Scroll Chat",
-    description = "Use the scroll wheel to scroll chat while peeking",
-    category = "Chat Peek",
-    subcategory = "General",
-  )
-  var chatPeekScroll = true
-
-  @JvmField
-  @Slider(
-    title = "Scroll Lines",
-    description = "Lines scrolled while peeking",
-    min = 1f,
-    max = 20f,
-    step = 1f,
-    category = "Chat Peek",
-    subcategory = "General",
-  )
-  var chatPeekScrollLines = 7
 }

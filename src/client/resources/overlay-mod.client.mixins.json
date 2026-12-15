@@ -3,9 +3,6 @@
 	"package": "triangled.overlaymod.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ChatPeekChatComponentMixin",
-		"ChatPeekHudMixin",
-		"ChatPeekMouseHandlerMixin",
 		"DurabilityTextMixin",
 		"BossHealthOverlayAccessor",
 		"HudAccessor"
