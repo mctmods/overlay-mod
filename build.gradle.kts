@@ -94,10 +94,10 @@ dependencies {
 tasks.test { useJUnitPlatform() }
 
 tasks.processResources {
-  val version = version
-  inputs.property("version", version)
+  val props = mapOf("version" to version, "oneconfig_version" to libs.versions.oneconfig.get())
+  inputs.properties(props)
 
-  filesMatching("fabric.mod.json") { expand("version" to version) }
+  filesMatching("fabric.mod.json") { expand(props) }
 }
 
 tasks.withType<JavaCompile>().configureEach { options.release = 25 }
